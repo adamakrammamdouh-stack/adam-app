@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>نظام آدم - اللياقة والتغذية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --purple: #6C3FC5;
+    --purple-light: #8B5CF6;
+    --purple-dark: #4C1D95;
+    --purple-soft: #EDE9FE;
+    --gold: #D4A017;
+    --gold-light: #F5C842;
+    --gold-dark: #A07010;
+    --white: #FFFFFF;
+    --bg: #F8F6FF;
+    --card: #FFFFFF;
+    --text: #1E1245;
+    --text-muted: #7C6FAA;
+    --border: #E0D9F7;
+    --success: #22C55E;
+    --success-bg: #DCFCE7;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(108, 63, 197, 0.10);
+    --shadow-lg: 0 8px 40px rgba(108, 63, 197, 0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Cairo', 'Tajawal', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, var(--purple-dark) 0%, var(--purple) 60%, var(--purple-light) 100%);
+    padding: 24px 20px 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -40px; left: -40px;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(212, 160, 23, 0.15);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -30px; right: -30px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+  }
+  .header-inner {
+    position: relative; z-index: 1;
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  .app-title {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -0.5px;
+  }
+  .app-subtitle {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 2px;
+  }
+  .gold-badge {
+    background: linear-gradient(135deg, var(--gold-light), var(--gold));
+    color: var(--purple-dark);
+    font-size: 11px;
+    font-weight: 800;
+    padding: 5px 12px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .stat-pill {
+    flex: 1;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    backdrop-filter: blur(4px);
+  }
+  .stat-pill-value {
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--gold-light);
+    line-height: 1;
+  }
+  .stat-pill-label {
+    font-size: 10px;
+    color: rgba(255,255,255,0.75);
+    margin-top: 3px;
+  }
+
+  /* WATER TRACKER */
+  .water-card {
+    background: var(--card);
+    margin: 16px 16px 0;
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+  }
+  .water-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .water-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--purple);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .water-count {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    background: #FEF9E7;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+  .cups-grid {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .cup-btn {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+  }
+  .cup-btn.filled {
+    background: linear-gradient(135deg, #60A5FA, #3B82F6);
+    border-color: #3B82F6;
+    box-shadow: 0 2px 8px rgba(59,130,246,0.3);
+  }
+
+  /* TABS */
+  .tabs-wrapper {
+    padding: 16px 16px 0;
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    z-index: 10;
+    padding-bottom: 8px;
+  }
+  .tabs {
+    display: flex;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 4px;
+    gap: 4px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab {
+    flex: 0 0 auto;
+    padding: 8px 14px;
+    border-radius: 9px;
+    border: none;
+    background: transparent;
+    font-family: 'Cairo', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.25s;
+    white-space: nowrap;
+  }
+  .tab.active {
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    color: var(--white);
+    box-shadow: 0 3px 10px rgba(108,63,197,0.35);
+  }
+  .tab-icon { font-size: 14px; }
+
+  /* CONTENT */
+  .content {
+    padding: 12px 16px 100px;
+  }
+  .day-panel { display: none; }
+  .day-panel.active { display: block; }
+
+  /* SECTION HEADER */
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 16px 0 10px;
+  }
+  .section-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+  }
+  .section-icon.food { background: #FEF3C7; }
+  .section-icon.sport { background: var(--purple-soft); }
+  .section-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--text);
+  }
+  .section-cals {
+    margin-right: auto;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gold-dark);
+    background: #FEF9E7;
+    padding: 3px 10px;
+    border-radius: 20px;
+    border: 1px solid #F5C842;
+  }
+
+  /* MEAL ITEM */
+  .meal-card {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 8px;
+    overflow: hidden;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(108,63,197,0.05);
+  }
+  .meal-card.done {
+    border-color: var(--success);
+    background: #F0FDF4;
+  }
+  .meal-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    gap: 10px;
+    cursor: pointer;
+  }
+  .meal-check {
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .meal-check.checked {
+    background: var(--success);
+    border-color: var(--success);
+    color: white;
+    font-size: 12px;
+  }
+  .meal-info { flex: 1; }
+  .meal-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .meal-time {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .meal-cal-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: #FEF9E7;
+    color: var(--gold-dark);
+    border: 1px solid #F5C842;
+    flex-shrink: 0;
+  }
+  .meal-details {
+    border-top: 1px solid var(--border);
+    padding: 10px 14px;
+    display: none;
+    background: #FAFAFA;
+  }
+  .meal-details.open { display: block; }
+  .detail-item {
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 3px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .detail-item::before {
+    content: '◆';
+    color: var(--purple-light);
+    font-size: 8px;
+    margin-top: 3px;
+    flex-shrink: 0;
+  }
+  .alts-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--purple);
+    margin-top: 8px;
+    margin-bottom: 4px;
+  }
+  .alt-pill {
+    display: inline-block;
+    background: var(--purple-soft);
+    color: var(--purple-dark);
+    border-radius: 8px;
+    padding: 3px 9px;
+    font-size: 11px;
+    font-weight: 600;
+    margin: 2px;
+  }
+
+  /* EXERCISE ITEM */
+  .ex-card {
+    background: var(--card);
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 8px;
+    transition: all 0.2s;
+  }
+  .ex-card.done {
+    border-color: var(--purple-light);
+    background: var(--purple-soft);
+  }
+  .ex-row {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    gap: 10px;
+  }
+  .ex-check {
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    border: 2px solid var(--border);
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+  .ex-check.checked {
+    background: var(--purple);
+    border-color: var(--purple);
+    color: white;
+    font-size: 12px;
+  }
+  .ex-info { flex: 1; }
+  .ex-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .ex-sets {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .ex-badge {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: var(--purple-soft);
+    color: var(--purple-dark);
+    border: 1px solid #C4B5FD;
+    flex-shrink: 0;
+  }
+
+  /* PROGRESS BAR */
+  .progress-card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    border: 1.5px solid var(--border);
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .progress-label span:last-child { color: var(--purple); }
+  .progress-track {
+    height: 8px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--purple-light), var(--gold-light));
+    transition: width 0.4s ease;
+  }
+
+  /* REVIEW BTN */
+  .review-btn {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    color: white;
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 16px;
+    box-shadow: 0 4px 16px rgba(108,63,197,0.3);
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .review-btn:active { transform: scale(0.98); }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    border-radius: 24px 24px 0 0;
+    padding: 24px 20px 40px;
+    width: 100%;
+    max-height: 70vh;
+    overflow-y: auto;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: var(--border);
+    border-radius: 4px;
+    margin: 0 auto 20px;
+  }
+  .modal-title {
+    font-size: 20px;
+    font-weight: 900;
+    color: var(--text);
+    margin-bottom: 4px;
+    text-align: center;
+  }
+  .modal-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .result-label { color: var(--text-muted); font-weight: 600; }
+  .result-value { font-weight: 800; color: var(--text); }
+  .result-value.good { color: var(--success); }
+  .result-value.warn { color: var(--gold-dark); }
+  .score-circle {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: var(--purple-soft);
+    border: 5px solid var(--purple);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 20px auto;
+  }
+  .score-num { font-size: 28px; font-weight: 900; color: var(--purple); line-height: 1; }
+  .score-label { font-size: 11px; color: var(--text-muted); }
+  .close-modal {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: var(--purple-soft);
+    color: var(--purple-dark);
+    font-family: 'Cairo', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 20px;
+  }
+
+  /* REST DAY */
+  .rest-banner {
+    background: linear-gradient(135deg, #FEF3C7, #FDE68A);
+    border: 2px solid #F5C842;
+    border-radius: var(--radius);
+    padding: 24px;
+    text-align: center;
+    margin: 16px 0;
+  }
+  .rest-icon { font-size: 48px; margin-bottom: 12px; }
+  .rest-title { font-size: 18px; font-weight: 900; color: var(--gold-dark); margin-bottom: 8px; }
+  .rest-text { font-size: 13px; color: #92400E; line-height: 1.6; }
+
+  /* CALORIES TOTAL */
+  .cals-total {
+    background: linear-gradient(135deg, var(--purple), var(--purple-light));
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+    box-shadow: var(--shadow);
+  }
+  .cals-total-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.8);
+  }
+  .cals-total-value {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--gold-light);
+  }
+  .cals-total-target {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="header-top">
+      <div>
+        <div class="app-title">⚡ نظام آدم</div>
+        <div class="app-subtitle">اللياقة والتغذية | 14 سنة</div>
+      </div>
+      <div class="gold-badge">65 كجم • 170 سم</div>
+    </div>
+    <div class="stats-bar">
+      <div class="stat-pill">
+        <div class="stat-pill-value">1850</div>
+        <div class="stat-pill-label">هدف السعرات</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-value">30 🏃</div>
+        <div class="stat-pill-label">التطبيق</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-pill-value">10 💧</div>
+        <div class="stat-pill-label">أكواب مياه</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WATER TRACKER -->
+<div class="water-card">
+  <div class="water-header">
+    <div class="water-title">💧 المياه اليومية</div>
+    <div class="water-count" id="waterCount">0 / 10 أكواب</div>
+  </div>
+  <div class="cups-grid" id="cupsGrid"></div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrapper">
+  <div class="tabs" id="tabsRow">
+    <button class="tab active" onclick="showDay(0)" id="tab0"><span class="tab-icon">🏋️</span> السبت</button>
+    <button class="tab" onclick="showDay(1)" id="tab1"><span class="tab-icon">📱</span> الأحد</button>
+    <button class="tab" onclick="showDay(2)" id="tab2"><span class="tab-icon">🦵</span> الاثنين</button>
+    <button class="tab" onclick="showDay(3)" id="tab3"><span class="tab-icon">📱</span> الثلاثاء</button>
+    <button class="tab" onclick="showDay(4)" id="tab4"><span class="tab-icon">🔥</span> الأربعاء</button>
+    <button class="tab" onclick="showDay(5)" id="tab5"><span class="tab-icon">📱</span> الخميس</button>
+    <button class="tab" onclick="showDay(6)" id="tab6"><span class="tab-icon">😴</span> الجمعة</button>
+  </div>
+</div>
+
+<!-- CONTENT -->
+<div class="content" id="mainContent"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-title" id="modalTitle"></div>
+    <div class="modal-sub" id="modalSub"></div>
+    <div id="modalBody"></div>
+    <button class="close-modal" onclick="closeModal()">✅ تمام</button>
+  </div>
+</div>
+
+<script>
+// ======== DATA ========
+const days = [
+  {
+    name: "السبت",
+    emoji: "🏋️",
+    type: "صدر + تراي",
+    meals: [
+      { name: "الفطار", time: "9:00 ص", cal: 400, items: ["2 بيضة مسلوقة أو أومليت", "½ رغيف بلدي أو 2 توست", "خيار + طماطم", "كوب لبن (200 مل)"], alts: ["جبنة + عيش أسمر", "فول + بيضة + عيش"] },
+      { name: "سناك ١", time: "12:00 م", cal: 120, items: ["موزة متوسطة (120 جم)"], alts: ["تفاحة", "فول سوداني (قبضة)"] },
+      { name: "الغدا", time: "3:00 م", cal: 600, items: ["½ كمية أكل البيت", "طبق خضار كبير جنبه"], alts: ["150 جم فراخ + رز + خضار", "لحمة + مكرونة"] },
+      { name: "سناك قبل التمرين", time: "5:30 م", cal: 100, items: ["زبادي (170 جم)"], alts: ["موزة", "بسكوت لايت (مرة واحدة بس)"] },
+      { name: "بعد التمرين", time: "7:00 م", cal: 150, items: ["موزة + كوب لبن"], alts: ["زبادي", "لبن"] },
+      { name: "العشا", time: "9:30 م", cal: 400, items: ["2–3 بيض", "¼–½ رغيف", "خيار أو طماطم"], alts: ["2 بيض + زبادي", "أومليت بخضار"] },
+    ],
+    exercises: [
+      { name: "Push-ups", sets: "3 × 10", type: "صدر" },
+      { name: "Incline Push-ups", sets: "3 × 8", type: "صدر" },
+      { name: "Bench Dips", sets: "3 × 10", type: "تراي" },
+      { name: "بلانك", sets: "3 × 30 ثانية", type: "كور" },
+    ]
+  },
+  {
+    name: "الأحد",
+    emoji: "📱",
+    type: "تطبيق 30 يوم",
+    meals: [
+      { name: "الفطار", time: "9:00 ص", cal: 400, items: ["جبنة دومتي + عيش أسمر", "خيار + طماطم", "كوب شاي أو لبن"], alts: ["2 بيض + توست", "فول + بيضة"] },
+      { name: "سناك ١", time: "12:00 م", cal: 100, items: ["تفاحة"], alts: ["موزة", "فول سوداني (قبضة)"] },
+      { name: "الغدا", time: "3:00 م", cal: 600, items: ["½ كمية أكل البيت", "طبق خضار"], alts: ["فراخ مشوية + رز + خضار"] },
+      { name: "سناك قبل التمرين", time: "5:30 م", cal: 120, items: ["بسكوت لايت"], alts: ["زبادي", "موزة"] },
+      { name: "بعد التمرين", time: "7:00 م", cal: 150, items: ["زبادي (170 جم)"], alts: ["موزة + لبن"] },
+      { name: "العشا", time: "9:30 م", cal: 400, items: ["2 بيض + زبادي", "عيش بسيط"], alts: ["2–3 بيض + خضار"] },
+    ],
+    exercises: [
+      { name: "تمرين التطبيق اليوم", sets: "اليوم كامل", type: "30 يوم" },
+    ]
+  },
+  {
+    name: "الاثنين",
+    emoji: "🦵",
+    type: "رجل",
+    meals: [
+      { name: "الفطار", time: "9:00 ص", cal: 400, items: ["فول + بيضة + ½ رغيف", "خيار + طماطم"], alts: ["2 بيض + عيش + لبن"] },
+      { name: "سناك ١", time: "12:00 م", cal: 120, items: ["فول سوداني (قبضة إيدك)"], alts: ["تفاحة", "موزة"] },
+      { name: "الغدا", time: "3:00 م", cal: 600, items: ["½ كمية أكل البيت", "خضار كتير"], alts: ["فراخ + مكرونة + خضار"] },
+      { name: "سناك قبل التمرين", time: "5:30 م", cal: 100, items: ["موزة"], alts: ["زبادي"] },
+      { name: "بعد التمرين", time: "7:00 م", cal: 150, items: ["لبن"], alts: ["زبادي", "موزة + لبن"] },
+      { name: "العشا", time: "9:30 م", cal: 400, items: ["2–3 بيض + خضار", "¼ رغيف"], alts: ["2 بيض + زبادي"] },
+    ],
+    exercises: [
+      { name: "Squats", sets: "3 × 15", type: "رجل" },
+      { name: "Lunges", sets: "3 × 10 لكل رجل", type: "رجل" },
+      { name: "Glute Bridge", sets: "3 × 12", type: "رجل" },
+      { name: "بلانك", sets: "3 × 30 ثانية", type: "كور" },
+    ]
+  },
+  {
+    name: "الثلاثاء",
+    emoji: "📱",
+    type: "تطبيق 30 يوم",
+    meals: [
+      { name: "الفطار", time: "9:00 ص", cal: 400, items: ["2 بيض + ½ رغيف", "كوب لبن أو شاي"], alts: ["جبنة + عيش أسمر"] },
+      { name: "سناك ١", time: "12:00 م", cal: 100, items: ["تفاحة"], alts: ["فول سوداني", "موزة"] },
+      { name: "الغدا", time: "3:00 م", cal: 600, items: ["½ أكل البيت", "طبق خضار"], alts: ["تونة + رز + خضار"] },
+      { name: "سناك قبل التمرين", time: "5:30 م", cal: 100, items: ["زبادي"], alts: ["موزة"] },
+      { name: "بعد التمرين", time: "7:00 م", cal: 150, items: ["موزة"], alts: ["زبادي", "لبن"] },
+      { name: "العشا", time: "9:30 م", cal: 400, items: ["2 بيض + ½ رغيف", "خضار"], alts: ["2–3 بيض + زبادي"] },
+    ],
+    exercises: [
+      { name: "تمرين التطبيق اليوم", sets: "اليوم كامل", type: "30 يوم" },
+    ]
+  },
+  {
+    name: "الأربعاء",
+    emoji: "🔥",
+    type: "بطن + كارديو",
+    meals: [
+      { name: "الفطار", time: "9:00 ص", cal: 400, items: ["2 بيض + عيش + لبن", "خيار + طماطم"], alts: ["فول + بيضة"] },
+      { name: "سناك ١", time: "12:00 م", cal: 100, items: ["موزة"], alts: ["تفاحة", "فول سوداني"] },
+      { name: "الغدا", time: "3:00 م", cal: 600, items: ["½ أكل البيت", "خضار وفير"], alts: ["لحمة + رز + خضار"] },
+      { name: "سناك قبل التمرين", time: "5:30 م", cal: 120, items: ["بسكوت لايت"], alts: ["زبادي"] },
+      { name: "بعد التمرين", time: "7:00 م", cal: 150, items: ["زبادي"], alts: ["موزة + لبن"] },
+      { name: "العشا", time: "9:30 م", cal: 400, items: ["2–3 بيض + خضار", "عيش بسيط"], alts: ["أومليت + زبادي"] },
+    ],
+    exercises: [
+      { name: "Jumping Jacks", sets: "3 × 30 ثانية", type: "كارديو" },
+      { name: "Mountain Climbers", sets: "3 × 20", type: "كارديو" },
+      { name: "Sit-ups", sets: "3 × 15", type: "بطن" },
+      { name: "بلانك", sets: "3 × 30 ثانية", type: "كور" },
+    ]
+  },
+  {
+    name: "الخميس",
+    emoji: "📱",
+    type: "تطبيق 30 يوم",
+    meals: [
+      { name: "الفطار", time: "9:00 ص", cal: 400, items: ["2 بيض + توست", "شاي أو لبن"], alts: ["جبنة + عيش أسمر + خضار"] },
+      { name: "سناك ١", time: "12:00 م", cal: 120, items: ["فول سوداني (قبضة)"], alts: ["تفاحة", "موزة"] },
+      { name: "الغدا", time: "3:00 م", cal: 600, items: ["½ أكل البيت", "طبق خضار"], alts: ["فراخ + رز + خضار"] },
+      { name: "سناك قبل التمرين", time: "5:30 م", cal: 100, items: ["موزة"], alts: ["زبادي"] },
+      { name: "بعد التمرين", time: "7:00 م", cal: 150, items: ["لبن"], alts: ["زبادي"] },
+      { name: "العشا", time: "9:30 م", cal: 400, items: ["2 بيض + خضار + زبادي"], alts: ["2–3 بيض + عيش"] },
+    ],
+    exercises: [
+      { name: "تمرين التطبيق اليوم", sets: "اليوم كامل", type: "30 يوم" },
+    ]
+  },
+  {
+    name: "الجمعة",
+    emoji: "😴",
+    type: "يوم راحة",
+    rest: true,
+    meals: [
+      { name: "الفطار", time: "أي وقت", cal: 350, items: ["أي فطار خفيف مفضل"], alts: ["بيض + عيش", "جبنة + عيش"] },
+      { name: "الغدا", time: "وقت الغدا", cal: 700, items: ["أكل بتحبه (باعتدال)", "خضار لو ممكن"], alts: [] },
+      { name: "العشا", time: "الليل", cal: 350, items: ["بيض أو زبادي", "عيش بسيط"], alts: ["زبادي + فاكهة"] },
+    ],
+    exercises: []
+  }
+];
+
+// ======== STATE ========
+let currentDay = 0;
+let mealChecked = {};
+let exChecked = {};
+let waterCups = 0;
+
+// ======== WATER ========
+function buildWater() {
+  const grid = document.getElementById('cupsGrid');
+  grid.innerHTML = '';
+  for (let i = 0; i < 10; i++) {
+    const btn = document.createElement('button');
+    btn.className = 'cup-btn' + (i < waterCups ? ' filled' : '');
+    btn.innerHTML = i < waterCups ? '💧' : '🥛';
+    btn.onclick = () => toggleCup(i);
+    grid.appendChild(btn);
+  }
+  document.getElementById('waterCount').textContent = waterCups + ' / 10 أكواب';
+}
+
+function toggleCup(i) {
+  waterCups = (waterCups === i + 1) ? i : i + 1;
+  buildWater();
+}
+
+// ======== TABS ========
+function showDay(idx) {
+  currentDay = idx;
+  document.querySelectorAll('.tab').forEach((t, i) => {
+    t.classList.toggle('active', i === idx);
+  });
+  renderDay(idx);
+}
+
+// ======== RENDER ========
+function renderDay(idx) {
+  const day = days[idx];
+  const content = document.getElementById('mainContent');
+
+  if (day.rest) {
+    content.innerHTML = renderRestDay(day);
+    return;
+  }
+
+  // calc total cals done
+  const totalCals = day.meals.reduce((s, m) => s + m.cal, 0);
+  const doneMeals = (mealChecked[idx] || []).filter(Boolean).length;
+  const doneEx = (exChecked[idx] || []).filter(Boolean).length;
+  const totalItems = day.meals.length + day.exercises.length;
+  const doneItems = doneMeals + doneEx;
+  const pct = Math.round((doneItems / totalItems) * 100);
+
+  let html = '';
+
+  // Progress
+  html += `<div class="progress-card">
+    <div class="progress-label"><span>تقدم اليوم</span><span>${pct}%</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+  </div>`;
+
+  // Cals total
+  html += `<div class="cals-total">
+    <div>
+      <div class="cals-total-label">مجموع السعرات</div>
+      <div class="cals-total-target">الهدف: 1800–1900 سعر</div>
+    </div>
+    <div class="cals-total-value">~${totalCals} 🔥</div>
+  </div>`;
+
+  // MEALS
+  html += `<div class="section-head">
+    <div class="section-icon food">🍽️</div>
+    <div class="section-title">وجبات اليوم</div>
+    <div class="section-cals">${totalCals} سعر</div>
+  </div>`;
+
+  day.meals.forEach((m, mi) => {
+    const checked = (mealChecked[idx] || [])[mi];
+    html += `<div class="meal-card ${checked ? 'done' : ''}" id="mealCard-${idx}-${mi}">
+      <div class="meal-header" onclick="toggleMealDetails(${idx},${mi})">
+        <div class="meal-check ${checked ? 'checked' : ''}" onclick="event.stopPropagation(); checkMeal(${idx},${mi})">
+          ${checked ? '✓' : ''}
+        </div>
+        <div class="meal-info">
+          <div class="meal-name">${m.name}</div>
+          <div class="meal-time">⏰ ${m.time}</div>
+        </div>
+        <div class="meal-cal-badge">${m.cal} سعر</div>
+      </div>
+      <div class="meal-details" id="mealDetails-${idx}-${mi}">
+        ${m.items.map(it => `<div class="detail-item">${it}</div>`).join('')}
+        ${m.alts.length ? `<div class="alts-label">🔄 بدائل:</div>${m.alts.map(a => `<span class="alt-pill">${a}</span>`).join('')}` : ''}
+      </div>
+    </div>`;
+  });
+
+  // EXERCISES
+  if (day.exercises.length > 0) {
+    html += `<div class="section-head" style="margin-top:20px">
+      <div class="section-icon sport">💪</div>
+      <div class="section-title">تمارين اليوم — ${day.type}</div>
+    </div>`;
+
+    day.exercises.forEach((ex, ei) => {
+      const checked = (exChecked[idx] || [])[ei];
+      html += `<div class="ex-card ${checked ? 'done' : ''}" id="exCard-${idx}-${ei}">
+        <div class="ex-row">
+          <div class="ex-check ${checked ? 'checked' : ''}" onclick="checkEx(${idx},${ei})">
+            ${checked ? '✓' : ''}
+          </div>
+          <div class="ex-info">
+            <div class="ex-name">${ex.name}</div>
+            <div class="ex-sets">📊 ${ex.sets}</div>
+          </div>
+          <div class="ex-badge">${ex.type}</div>
+        </div>
+      </div>`;
+    });
+  }
+
+  // Review button
+  html += `<button class="review-btn" onclick="showReview(${idx})">📊 احسب إنجاز اليوم</button>`;
+
+  content.innerHTML = html;
+}
+
+function renderRestDay(day) {
+  let html = `<div class="rest-banner">
+    <div class="rest-icon">😴</div>
+    <div class="rest-title">يوم الراحة — الجمعة</div>
+    <div class="rest-text">جسمك بيستريح ويتعافى. مفيش تمرين النهارده.<br>مسموح حاجة حلوة بسيطة واحدة بس! 🍬</div>
+  </div>`;
+
+  html += `<div class="section-head">
+    <div class="section-icon food">🍽️</div>
+    <div class="section-title">وجبات يوم الراحة</div>
+  </div>`;
+
+  day.meals.forEach((m, mi) => {
+    const checked = (mealChecked[6] || [])[mi];
+    html += `<div class="meal-card ${checked ? 'done' : ''}">
+      <div class="meal-header" onclick="toggleMealDetails(6,${mi})">
+        <div class="meal-check ${checked ? 'checked' : ''}" onclick="event.stopPropagation(); checkMeal(6,${mi})">
+          ${checked ? '✓' : ''}
+        </div>
+        <div class="meal-info">
+          <div class="meal-name">${m.name}</div>
+          <div class="meal-time">⏰ ${m.time}</div>
+        </div>
+        <div class="meal-cal-badge">${m.cal} سعر</div>
+      </div>
+      <div class="meal-details" id="mealDetails-6-${mi}">
+        ${m.items.map(it => `<div class="detail-item">${it}</div>`).join('')}
+        ${m.alts.length ? `<div class="alts-label">🔄 بدائل:</div>${m.alts.map(a => `<span class="alt-pill">${a}</span>`).join('')}` : ''}
+      </div>
+    </div>`;
+  });
+
+  return html;
+}
+
+// ======== INTERACTIONS ========
+function toggleMealDetails(idx, mi) {
+  const el = document.getElementById(`mealDetails-${idx}-${mi}`);
+  if (el) el.classList.toggle('open');
+}
+
+function checkMeal(idx, mi) {
+  if (!mealChecked[idx]) mealChecked[idx] = [];
+  mealChecked[idx][mi] = !mealChecked[idx][mi];
+  renderDay(idx);
+}
+
+function checkEx(idx, ei) {
+  if (!exChecked[idx]) exChecked[idx] = [];
+  exChecked[idx][ei] = !exChecked[idx][ei];
+  renderDay(idx);
+}
+
+// ======== REVIEW ========
+function showReview(idx) {
+  const day = days[idx];
+  const doneMeals = (mealChecked[idx] || []).filter(Boolean).length;
+  const doneEx = (exChecked[idx] || []).filter(Boolean).length;
+  const totalMeals = day.meals.length;
+  const totalEx = day.exercises.length;
+  const totalItems = totalMeals + totalEx;
+  const doneItems = doneMeals + doneEx;
+  const pct = Math.round((doneItems / totalItems) * 100);
+  const calsDone = day.meals.reduce((s, m, i) => s + ((mealChecked[idx]||[])[i] ? m.cal : 0), 0);
+
+  let emoji = pct >= 90 ? '🏆' : pct >= 70 ? '💪' : pct >= 50 ? '👍' : '💡';
+  let msg = pct >= 90 ? 'ممتاز! استمر كده' : pct >= 70 ? 'كويس جداً، تقريباً كملت' : pct >= 50 ? 'نص اليوم خلص، كمل!' : 'في وقت تكمل';
+  let calClass = calsDone >= 1600 ? 'good' : 'warn';
+
+  document.getElementById('modalTitle').textContent = `${emoji} تقرير ${day.name}`;
+  document.getElementById('modalSub').textContent = msg;
+  document.getElementById('modalBody').innerHTML = `
+    <div class="score-circle">
+      <div class="score-num">${pct}%</div>
+      <div class="score-label">الإنجاز</div>
+    </div>
+    <div class="result-row">
+      <span class="result-label">🍽️ الوجبات</span>
+      <span class="result-value ${doneMeals === totalMeals ? 'good' : ''}">${doneMeals} / ${totalMeals}</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">🏋️ التمارين</span>
+      <span class="result-value ${doneEx === totalEx ? 'good' : ''}">${doneEx} / ${totalEx}</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">💧 المياه</span>
+      <span class="result-value ${waterCups >= 8 ? 'good' : 'warn'}">${waterCups} / 10 أكواب</span>
+    </div>
+    <div class="result-row">
+      <span class="result-label">🔥 السعرات (ما أكلته)</span>
+      <span class="result-value ${calClass}">~${calsDone} سعر</span>
+    </div>
+  `;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+
+// ======== INIT ========
+buildWater();
+renderDay(0);
+</script>
+</body>
+</html>
